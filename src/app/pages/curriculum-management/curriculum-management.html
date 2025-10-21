@@ -1,0 +1,53 @@
+<section class="curriculum-management">
+  <h1>Curriculum Management</h1>
+  <div class="selectors">
+    <label>
+      School
+      <select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+        <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+      </select>
+    </label>
+    <label>
+      Grade Filter
+      <select [ngModel]="filterGrade()" (ngModelChange)="filterGrade.set($event)">
+        <option value="">All</option>
+        <option *ngFor="let g of grades()" [value]="g">{{ g }}</option>
+      </select>
+    </label>
+    <button (click)="startAdd()" [disabled]="editing() || !selectedSchoolId()">Add Item</button>
+    <button type="button" (click)="exportCsv()" [disabled]="editing() || !filteredItems().length">Export CSV</button>
+  </div>
+  <div *ngIf="filteredItems().length; else empty">
+    <table>
+      <thead><tr><th>Grade</th><th>Subject</th><th>Topic</th><th>Objectives</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let i of filteredItems()">
+          <td>{{ i.grade }}</td>
+          <td>{{ i.subject }}</td>
+          <td>{{ i.topic }}</td>
+          <td>{{ i.objectives | slice:0:60 }}<span *ngIf="i.objectives.length > 60">…</span></td>
+          <td>
+            <button (click)="edit(i)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(i)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No curriculum items.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Item' : 'Add Item' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Grade<input [(ngModel)]="e.grade" name="grade" placeholder="Year 1" required /></label>
+      <label>Subject<input [(ngModel)]="e.subject" name="subject" required /></label>
+      <label>Topic<input [(ngModel)]="e.topic" name="topic" required /></label>
+      <label class="wide">Objectives<textarea [(ngModel)]="e.objectives" name="objectives" rows="4" required></textarea></label>
+      <label class="wide">Resources<textarea [(ngModel)]="e.resources" name="resources" rows="2"></textarea></label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.grade.trim() || !e.subject.trim() || !e.topic.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

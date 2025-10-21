@@ -1,0 +1,16 @@
+<section class="role-mgmt">
+  <h1>Role Management</h1>
+  <p *ngIf="status" class="status">{{ status }}</p>
+  <div class="roles-list">
+    <div *ngFor="let role of available" class="role-item" [class.selected]="isSelected(role)" (click)="toggle(role)" tabindex="0" (keydown.enter)="toggle(role)" (keydown.space)="toggle(role)">
+      <input type="checkbox" [checked]="isSelected(role)" aria-hidden="true" />
+      <span>{{ role }}</span>
+    </div>
+  </div>
+  <button (click)="apply()" [disabled]="!selection.size">Apply Changes</button>
+  <h2>Current Roles</h2>
+  <ul>
+    <li *ngFor="let r of currentRoles()">{{ r }}</li>
+    <li *ngIf="!currentRoles().length">(none)</li>
+  </ul>
+</section>

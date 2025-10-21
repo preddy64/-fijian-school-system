@@ -1,0 +1,49 @@
+<section class="teacher-management">
+  <h1>Teachers</h1>
+  <div class="toolbar">
+    <label>
+      Filter School:
+      <select [ngModel]="filterSchoolId()" (ngModelChange)="filterSchoolId.set($event)">
+        <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+      </select>
+    </label>
+    <button (click)="startAdd()" [disabled]="editing() || !schools().length">Add Teacher</button>
+    <button type="button" (click)="exportCsv()" [disabled]="editing() || !filteredTeachers().length">Export CSV</button>
+  </div>
+  <div *ngIf="filteredTeachers().length; else empty">
+    <table>
+      <thead><tr><th>Name</th><th>School</th><th>Subject</th><th>Govt Salary</th><th>Teacher Grant</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of filteredTeachers()">
+          <td>{{ t.name }}</td>
+          <td>{{ schoolName(t.schoolId) }}</td>
+          <td>{{ t.subjectSpecialty || '—' }}</td>
+          <td>{{ t.salaryPaidByGovt ? 'Yes' : 'No' }}</td>
+          <td>{{ t.receivesTeacherGrant ? 'Yes' : 'No' }}</td>
+          <td>
+            <button (click)="edit(t)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(t)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No teachers yet.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Teacher' : 'Add Teacher' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Name<input [(ngModel)]="e.name" name="name" required /></label>
+      <label>School<select [(ngModel)]="e.schoolId" name="schoolId" (change)="onSchoolChange()">
+        <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+      </select></label>
+      <label>Subject Specialty<input [(ngModel)]="e.subjectSpecialty" name="subjectSpecialty" /></label>
+      <label class="flag">Govt Salary<input type="checkbox" [(ngModel)]="e.salaryPaidByGovt" name="salaryPaidByGovt" disabled /></label>
+      <label class="flag">Teacher Grant<input type="checkbox" [(ngModel)]="e.receivesTeacherGrant" name="receivesTeacherGrant" disabled /></label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.name.trim() || !e.schoolId">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

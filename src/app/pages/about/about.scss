@@ -1,0 +1,238 @@
+.about-page {
+  padding: 2rem 0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    h1 {
+      font-size: 3rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .mission-section {
+    margin-bottom: 4rem;
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .text-content {
+      h2, h3 {
+        color: #1e3c72;
+        margin-bottom: 1rem;
+      }
+
+      h2 {
+        font-size: 2.2rem;
+      }
+
+      h3 {
+        font-size: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      p {
+        line-height: 1.7;
+        color: #555;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .image-placeholder {
+      .placeholder-box {
+        background: #f0f0f0;
+        border: 2px dashed #ccc;
+        border-radius: 10px;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        color: #666;
+      }
+    }
+  }
+
+  .history-section {
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 3rem;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: #4CAF50;
+        transform: translateX(-50%);
+      }
+
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+
+        &:nth-child(odd) {
+          flex-direction: row;
+
+          .year {
+            order: 1;
+            margin-left: 2rem;
+          }
+
+          .content {
+            order: 0;
+            text-align: right;
+            margin-right: 2rem;
+          }
+        }
+
+        &:nth-child(even) {
+          flex-direction: row;
+
+          .year {
+            order: 0;
+            margin-right: 2rem;
+          }
+
+          .content {
+            order: 1;
+            margin-left: 2rem;
+          }
+        }
+
+        .year {
+          background: #4CAF50;
+          color: white;
+          padding: 1rem;
+          border-radius: 50px;
+          font-weight: bold;
+          min-width: 80px;
+          text-align: center;
+          position: relative;
+          z-index: 2;
+        }
+
+        .content {
+          flex: 1;
+          max-width: 300px;
+
+          h4 {
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+          }
+
+          p {
+            color: #666;
+            line-height: 1.6;
+          }
+        }
+      }
+    }
+  }
+
+  .values-section {
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #333;
+      margin-bottom: 3rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .value-item {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+      transition: box-shadow 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h4 {
+        color: #1e3c72;
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        color: #666;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .mission-section .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .timeline {
+      &::before {
+        left: 30px !important;
+      }
+
+      .timeline-item {
+        &:nth-child(odd),
+        &:nth-child(even) {
+          flex-direction: row;
+
+          .year {
+            order: 0;
+            margin-left: 0;
+            margin-right: 1rem;
+            min-width: 60px;
+            font-size: 0.9rem;
+          }
+
+          .content {
+            order: 1;
+            margin-left: 0;
+            margin-right: 0;
+            text-align: left;
+          }
+        }
+      }
+    }
+  }
+}

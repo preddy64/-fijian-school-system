@@ -1,0 +1,17 @@
+<section class="data-admin">
+  <h1>Data Administration</h1>
+  <p class="status" *ngIf="status()">{{ status() }}</p>
+  <div class="export-block">
+    <h2>Export All Data</h2>
+    <button (click)="doExport()">Generate JSON</button>
+    <button (click)="download()" [disabled]="!exportText()">Download JSON</button>
+    <textarea readonly rows="12" *ngIf="exportText()" [value]="exportText()"></textarea>
+  </div>
+  <div class="import-block">
+    <h2>Import Data</h2>
+    <input type="file" accept="application/json" (change)="handleFile($event)" />
+  <textarea rows="12" [(ngModel)]="importText" placeholder="Paste JSON here"></textarea>
+    <button (click)="doImport()" [disabled]="!importText()">Import</button>
+  </div>
+  <p class="note">Note: Import overwrites existing collections listed in the export. Backup recommended.</p>
+</section>

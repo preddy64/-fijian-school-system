@@ -1,0 +1,392 @@
+<div class="enrollment-container">
+  <div class="enrollment-header">
+    <h1>Student Enrollment Application</h1>
+    <p>Welcome to Excellence Academy! Please complete all sections of this application.</p>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-section">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+    <div class="step-indicators">
+      <div class="step" 
+           *ngFor="let step of [1, 2, 3, 4, 5]" 
+           [class.active]="currentStep === step"
+           [class.completed]="currentStep > step"
+           (click)="goToStep(step)">
+        <div class="step-number">{{ step }}</div>
+        <div class="step-label">
+          <span *ngIf="step === 1">Student Info</span>
+          <span *ngIf="step === 2">Parent Info</span>
+          <span *ngIf="step === 3">Emergency</span>
+          <span *ngIf="step === 4">Medical</span>
+          <span *ngIf="step === 5">Review</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Student Information -->
+  <div class="form-section" *ngIf="currentStep === 1">
+    <h2>Student Information</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="firstName">First Name <span class="required">*</span></label>
+        <input type="text" id="firstName" [(ngModel)]="enrollmentData.firstName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="lastName">Last Name <span class="required">*</span></label>
+        <input type="text" id="lastName" [(ngModel)]="enrollmentData.lastName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="dateOfBirth">Date of Birth <span class="required">*</span></label>
+        <input type="date" id="dateOfBirth" [(ngModel)]="enrollmentData.dateOfBirth" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="gender">Gender <span class="required">*</span></label>
+        <select id="gender" [(ngModel)]="enrollmentData.gender" required>
+          <option value="">Select Gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+          <option value="prefer-not-to-say">Prefer not to say</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="grade">Grade Applying For <span class="required">*</span></label>
+        <select id="grade" [(ngModel)]="enrollmentData.grade" required>
+          <option value="">Select Grade</option>
+          <option *ngFor="let grade of grades" [value]="grade">{{ grade }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="previousSchool">Previous School (if applicable)</label>
+        <input type="text" id="previousSchool" [(ngModel)]="enrollmentData.previousSchool">
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Parent/Guardian Information -->
+  <div class="form-section" *ngIf="currentStep === 2">
+    <h2>Parent/Guardian Information</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="parentFirstName">First Name <span class="required">*</span></label>
+        <input type="text" id="parentFirstName" [(ngModel)]="enrollmentData.parentFirstName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="parentLastName">Last Name <span class="required">*</span></label>
+        <input type="text" id="parentLastName" [(ngModel)]="enrollmentData.parentLastName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="relationship">Relationship <span class="required">*</span></label>
+        <select id="relationship" [(ngModel)]="enrollmentData.relationship" required>
+          <option value="">Select Relationship</option>
+          <option value="mother">Mother</option>
+          <option value="father">Father</option>
+          <option value="guardian">Guardian</option>
+          <option value="grandparent">Grandparent</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" [(ngModel)]="enrollmentData.email" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="phone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="phone" [(ngModel)]="enrollmentData.phone" required>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="address">Street Address <span class="required">*</span></label>
+        <input type="text" id="address" [(ngModel)]="enrollmentData.address" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="city">City <span class="required">*</span></label>
+        <input type="text" id="city" [(ngModel)]="enrollmentData.city" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="state">State <span class="required">*</span></label>
+        <select id="state" [(ngModel)]="enrollmentData.state" required>
+          <option value="">Select State</option>
+          <option *ngFor="let state of states" [value]="state">{{ state }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="zipCode">ZIP Code <span class="required">*</span></label>
+        <input type="text" id="zipCode" [(ngModel)]="enrollmentData.zipCode" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Emergency Contact -->
+  <div class="form-section" *ngIf="currentStep === 3">
+    <h2>Emergency Contact Information</h2>
+    <p class="section-description">Please provide an emergency contact other than the parent/guardian listed above.</p>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="emergencyName">Full Name <span class="required">*</span></label>
+        <input type="text" id="emergencyName" [(ngModel)]="enrollmentData.emergencyName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="emergencyPhone">Phone Number <span class="required">*</span></label>
+        <input type="tel" id="emergencyPhone" [(ngModel)]="enrollmentData.emergencyPhone" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="emergencyRelationship">Relationship to Student <span class="required">*</span></label>
+        <input type="text" id="emergencyRelationship" [(ngModel)]="enrollmentData.emergencyRelationship" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Medical Information -->
+  <div class="form-section" *ngIf="currentStep === 4">
+    <h2>Medical & Additional Information</h2>
+    <div class="form-grid">
+      <div class="form-group full-width">
+        <label for="allergies">Known Allergies</label>
+        <textarea id="allergies" [(ngModel)]="enrollmentData.allergies" rows="3" 
+                  placeholder="List any known allergies (food, medication, environmental)"></textarea>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="medications">Current Medications</label>
+        <textarea id="medications" [(ngModel)]="enrollmentData.medications" rows="3"
+                  placeholder="List any medications the student is currently taking"></textarea>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="medicalConditions">Medical Conditions</label>
+        <textarea id="medicalConditions" [(ngModel)]="enrollmentData.medicalConditions" rows="3"
+                  placeholder="List any medical conditions we should be aware of"></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label for="doctorName">Primary Care Physician</label>
+        <input type="text" id="doctorName" [(ngModel)]="enrollmentData.doctorName">
+      </div>
+      
+      <div class="form-group">
+        <label for="doctorPhone">Doctor's Phone</label>
+        <input type="tel" id="doctorPhone" [(ngModel)]="enrollmentData.doctorPhone">
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="specialNeeds">Special Educational Needs</label>
+        <textarea id="specialNeeds" [(ngModel)]="enrollmentData.specialNeeds" rows="3"
+                  placeholder="IEP, 504 Plan, learning accommodations, etc."></textarea>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="extracurricular">Extracurricular Interests</label>
+        <textarea id="extracurricular" [(ngModel)]="enrollmentData.extracurricular" rows="3"
+                  placeholder="Sports, arts, clubs, or other activities the student is interested in"></textarea>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="heardAbout">How did you hear about Excellence Academy?</label>
+        <select id="heardAbout" [(ngModel)]="enrollmentData.heardAbout">
+          <option value="">Select an option</option>
+          <option value="website">Website</option>
+          <option value="social-media">Social Media</option>
+          <option value="referral">Friend/Family Referral</option>
+          <option value="event">School Event</option>
+          <option value="advertisement">Advertisement</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="additionalComments">Additional Comments</label>
+        <textarea id="additionalComments" [(ngModel)]="enrollmentData.additionalComments" rows="4"
+                  placeholder="Any additional information you'd like to share"></textarea>
+      </div>
+    </div>
+
+    <!-- Document Upload Section -->
+    <div class="upload-section">
+      <h3>Required Documents</h3>
+      <p class="section-description">Please upload the following required documents:</p>
+      
+      <div class="upload-grid">
+        <div class="upload-item">
+          <label class="upload-label">
+            <i class="icon">📄</i>
+            <span>Birth Certificate <span class="required">*</span></span>
+            <input type="file" (change)="onFileSelected($event, 'birthCertificate')" accept=".pdf,.jpg,.png">
+            <div class="upload-button" *ngIf="!uploadedFiles['birthCertificate']">Choose File</div>
+            <div class="file-name" *ngIf="uploadedFiles['birthCertificate']">
+              {{ uploadedFiles['birthCertificate']!.name }}
+              <button type="button" class="remove-file" (click)="removeFile('birthCertificate')">✕</button>
+            </div>
+          </label>
+        </div>
+        
+        <div class="upload-item">
+          <label class="upload-label">
+            <i class="icon">💉</i>
+            <span>Immunization Records <span class="required">*</span></span>
+            <input type="file" (change)="onFileSelected($event, 'immunizationRecords')" accept=".pdf,.jpg,.png">
+            <div class="upload-button" *ngIf="!uploadedFiles['immunizationRecords']">Choose File</div>
+            <div class="file-name" *ngIf="uploadedFiles['immunizationRecords']">
+              {{ uploadedFiles['immunizationRecords']!.name }}
+              <button type="button" class="remove-file" (click)="removeFile('immunizationRecords')">✕</button>
+            </div>
+          </label>
+        </div>
+        
+        <div class="upload-item">
+          <label class="upload-label">
+            <i class="icon">📊</i>
+            <span>Previous School Transcript</span>
+            <input type="file" (change)="onFileSelected($event, 'transcript')" accept=".pdf,.jpg,.png">
+            <div class="upload-button" *ngIf="!uploadedFiles['transcript']">Choose File</div>
+            <div class="file-name" *ngIf="uploadedFiles['transcript']">
+              {{ uploadedFiles['transcript']!.name }}
+              <button type="button" class="remove-file" (click)="removeFile('transcript')">✕</button>
+            </div>
+          </label>
+        </div>
+        
+        <div class="upload-item">
+          <label class="upload-label">
+            <i class="icon">📸</i>
+            <span>Student Photo</span>
+            <input type="file" (change)="onFileSelected($event, 'photo')" accept=".jpg,.png">
+            <div class="upload-button" *ngIf="!uploadedFiles['photo']">Choose File</div>
+            <div class="file-name" *ngIf="uploadedFiles['photo']">
+              {{ uploadedFiles['photo']!.name }}
+              <button type="button" class="remove-file" (click)="removeFile('photo')">✕</button>
+            </div>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Review & Submit -->
+  <div class="form-section" *ngIf="currentStep === 5">
+    <h2>Review Your Application</h2>
+    <p class="section-description">Please review all information before submitting.</p>
+    
+    <div class="review-section">
+      <h3>Student Information</h3>
+      <div class="review-grid">
+        <div class="review-item">
+          <span class="review-label">Name:</span>
+          <span class="review-value">{{ enrollmentData.firstName }} {{ enrollmentData.lastName }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Date of Birth:</span>
+          <span class="review-value">{{ enrollmentData.dateOfBirth }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Gender:</span>
+          <span class="review-value">{{ enrollmentData.gender }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Grade:</span>
+          <span class="review-value">{{ enrollmentData.grade }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="review-section">
+      <h3>Parent/Guardian Information</h3>
+      <div class="review-grid">
+        <div class="review-item">
+          <span class="review-label">Name:</span>
+          <span class="review-value">{{ enrollmentData.parentFirstName }} {{ enrollmentData.parentLastName }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Relationship:</span>
+          <span class="review-value">{{ enrollmentData.relationship }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Email:</span>
+          <span class="review-value">{{ enrollmentData.email }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Phone:</span>
+          <span class="review-value">{{ enrollmentData.phone }}</span>
+        </div>
+        <div class="review-item full-width">
+          <span class="review-label">Address:</span>
+          <span class="review-value">{{ enrollmentData.address }}, {{ enrollmentData.city }}, {{ enrollmentData.state }} {{ enrollmentData.zipCode }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="review-section">
+      <h3>Emergency Contact</h3>
+      <div class="review-grid">
+        <div class="review-item">
+          <span class="review-label">Name:</span>
+          <span class="review-value">{{ enrollmentData.emergencyName }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Phone:</span>
+          <span class="review-value">{{ enrollmentData.emergencyPhone }}</span>
+        </div>
+        <div class="review-item">
+          <span class="review-label">Relationship:</span>
+          <span class="review-value">{{ enrollmentData.emergencyRelationship }}</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="review-section">
+      <h3>Uploaded Documents</h3>
+      <div class="review-files">
+        <div class="file-item" *ngIf="uploadedFiles['birthCertificate']">
+          ✅ Birth Certificate: {{ uploadedFiles['birthCertificate']!.name }}
+        </div>
+        <div class="file-item" *ngIf="uploadedFiles['immunizationRecords']">
+          ✅ Immunization Records: {{ uploadedFiles['immunizationRecords']!.name }}
+        </div>
+        <div class="file-item" *ngIf="uploadedFiles['transcript']">
+          ✅ Transcript: {{ uploadedFiles['transcript']!.name }}
+        </div>
+        <div class="file-item" *ngIf="uploadedFiles['photo']">
+          ✅ Photo: {{ uploadedFiles['photo']!.name }}
+        </div>
+      </div>
+    </div>
+    
+    <div class="agreement-section">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="agreementAccepted">
+        <span>I certify that all information provided is accurate and complete. I understand that Excellence Academy reserves the right to verify all information and that false information may result in rejection of this application. <span class="required">*</span></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="navigation-buttons">
+    <button type="button" class="btn btn-secondary" *ngIf="currentStep > 1" (click)="previousStep()">
+      ← Previous
+    </button>
+    <button type="button" class="btn btn-primary" *ngIf="currentStep < totalSteps" (click)="nextStep()">
+      Next →
+    </button>
+    <button type="button" class="btn btn-success" *ngIf="currentStep === totalSteps" (click)="submitEnrollment()" [disabled]="!agreementAccepted">
+      Submit Application
+    </button>
+  </div>
+</div>

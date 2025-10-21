@@ -1,0 +1,10 @@
+<section class="dashboard">
+  <h1>Dashboard</h1>
+  <div class="cards">
+    <div class="card"><h2>Schools</h2><p>Total: {{ totals().schoolCount }}</p><p>Govt: {{ totals().govtSchools }}</p><p>Private: {{ totals().privateSchools }}</p></div>
+    <div class="card"><h2>Teachers</h2><p>Total: {{ totals().teacherCount }}</p><p>Grant Eligible: {{ totals().privateTeacherGrants / 1200 }}</p></div>
+    <div class="card"><h2>Grants</h2><p>Govt Student Grant: {{ totals().govtGrant | currency:'FJD':'symbol-narrow' }}</p><p>Private Teacher Grants: {{ totals().privateTeacherGrants | currency:'FJD':'symbol-narrow' }}</p></div>
+    <div class="card"><h2>Assessments</h2><p>Results Recorded: {{ totals().assessmentCount }}</p><p>Avg Criterion Score: {{ totals().avgCriteriaScore }}</p></div>
+  </div>
+  <p class="note">Data reflects current browser local storage and updates when you refresh or modify records.</p>
+</section>

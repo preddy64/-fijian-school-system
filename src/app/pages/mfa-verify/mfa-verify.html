@@ -1,0 +1,59 @@
+<div class="mfa-container">
+  <div class="mfa-card">
+    <h2>Two-Factor Authentication</h2>
+    <p class="mfa-instruction">
+      Enter the verification code sent to your registered device or email.
+    </p>
+
+    <form (ngSubmit)="submit()" class="mfa-form">
+      <div class="form-group">
+        <label for="mfaCode">Verification Code</label>
+        <input
+          type="text"
+          id="mfaCode"
+          name="mfaCode"
+          [ngModel]="mfaCode()"
+          (ngModelChange)="mfaCode.set($event)"
+          placeholder="Enter 6-digit code"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          required
+          [disabled]="busy()"
+          autocomplete="one-time-code"
+          inputmode="numeric"
+        />
+      </div>
+
+      <div *ngIf="error()" class="error-message" role="alert">
+        {{ error() }}
+      </div>
+
+      <div *ngIf="resendSuccess()" class="success-message" role="status">
+        Verification code resent successfully!
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="busy()">
+        {{ busy() ? 'Verifying...' : 'Verify' }}
+      </button>
+
+      <div class="mfa-actions">
+        <button 
+          type="button" 
+          class="btn-link" 
+          (click)="resendCode()"
+          [disabled]="resendBusy()"
+        >
+          {{ resendBusy() ? 'Sending...' : 'Resend Code' }}
+        </button>
+        <button 
+          type="button" 
+          class="btn-link cancel" 
+          (click)="cancel()"
+          [disabled]="busy()"
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

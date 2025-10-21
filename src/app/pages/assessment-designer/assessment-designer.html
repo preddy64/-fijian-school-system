@@ -1,0 +1,60 @@
+<section class="assessment-designer">
+  <h1>Assessment Template Designer</h1>
+  <div class="selectors">
+  <label>School<select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+      <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+    </select></label>
+    <button (click)="startAdd()" [disabled]="editing() || !selectedSchoolId()">New Template</button>
+    <button type="button" (click)="exportCsv()" [disabled]="editing() || !templatesForSchool().length">Export CSV</button>
+  </div>
+  <div *ngIf="templatesForSchool().length; else empty">
+    <table>
+      <thead><tr><th>Name</th><th>Grade</th><th>Domains</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let t of templatesForSchool()">
+          <td>{{ t.name }}</td>
+          <td>{{ t.grade }}</td>
+          <td>{{ t.domains.length }}</td>
+          <td>
+            <button (click)="edit(t)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(t)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No templates for this school.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Template' : 'New Template' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Name<input [(ngModel)]="e.name" name="name" required /></label>
+      <label>Grade<input [(ngModel)]="e.grade" name="grade" required /></label>
+      <div class="domains">
+        <h3>Domains</h3>
+        <button type="button" (click)="addDomain()">Add Domain</button>
+        <div class="domain" *ngFor="let d of e.domains">
+          <div class="domain-header">
+            <input [(ngModel)]="d.name" name="dom_{{d.id}}" />
+            <button type="button" (click)="removeDomain(d)">Remove</button>
+          </div>
+          <div class="criteria">
+            <div class="criteria-header">
+              <span>Criteria ({{ d.criteria.length }})</span>
+              <button type="button" (click)="addCriterion(d)">Add Criterion</button>
+            </div>
+            <div class="criterion" *ngFor="let c of d.criteria; let i = index">
+              <input [(ngModel)]="c.label" name="crit_label_{{c.id}}" placeholder="Label" />
+              <input [(ngModel)]="c.description" name="crit_desc_{{c.id}}" placeholder="Description" />
+              <button type="button" (click)="removeCriterion(d,i)">×</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.name.trim() || !e.grade.trim() || !e.domains.length">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

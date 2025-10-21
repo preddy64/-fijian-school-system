@@ -1,0 +1,54 @@
+<section class="lesson-plans">
+  <h1>Lesson Plans</h1>
+  <div class="selectors">
+  <label>School<select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+      <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+    </select></label>
+  <label>Grade<select [ngModel]="filterGrade()" (ngModelChange)="filterGrade.set($event)">
+      <option value="">All</option>
+      <option *ngFor="let g of grades()" [value]="g">{{ g }}</option>
+    </select></label>
+  <button (click)="startAdd()" [disabled]="editing() || !selectedSchoolId()">Add Plan</button>
+  <button type="button" (click)="exportCsv()" [disabled]="editing() || !filteredLessons().length">Export CSV</button>
+  <button type="button" (click)="printView()" [disabled]="editing() || !filteredLessons().length">Print</button>
+  </div>
+  <div *ngIf="filteredLessons().length; else empty" class="print-section">
+    <table class="print-table">
+      <thead><tr><th>Title</th><th>Grade</th><th>Schedule Link</th><th>Objectives</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let l of filteredLessons()">
+          <td>{{ l.title }}</td>
+          <td>{{ l.grade }}</td>
+          <td>{{ scheduleFocus(l.scheduleEntryId!) }}</td>
+          <td>{{ l.objectives | slice:0:50 }}<span *ngIf="l.objectives.length > 50">…</span></td>
+          <td>
+            <button (click)="edit(l)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(l)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No lesson plans.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Plan' : 'Add Plan' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Grade<input [(ngModel)]="e.grade" name="grade" required /></label>
+      <label>Title<input [(ngModel)]="e.title" name="title" required /></label>
+      <label>Schedule Entry<select [(ngModel)]="e.scheduleEntryId" name="scheduleEntryId">
+        <option value="">None</option>
+        <option *ngFor="let s of scheduleForGrade()" [value]="s.id">Week {{ s.week }} {{ s.day }} - {{ s.focus }}</option>
+      </select></label>
+      <label class="wide">Objectives<textarea [(ngModel)]="e.objectives" name="objectives" rows="3" required></textarea></label>
+      <label class="wide">Activities<textarea [(ngModel)]="e.activities" name="activities" rows="3"></textarea></label>
+      <label class="wide">Assessment Strategy<textarea [(ngModel)]="e.assessmentStrategy" name="assessmentStrategy" rows="2"></textarea></label>
+      <label class="wide">Resources<textarea [(ngModel)]="e.resources" name="resources" rows="2"></textarea></label>
+      <label class="wide">Reflections<textarea [(ngModel)]="e.reflections" name="reflections" rows="2"></textarea></label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.title.trim() || !e.grade.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,331 @@
+.admissions-page {
+  padding: 2rem 0;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+
+    h1 {
+      font-size: 3rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .lead {
+      font-size: 1.2rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .process-section {
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+    }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+
+      .step-number {
+        background: #4CAF50;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        flex-shrink: 0;
+      }
+
+      .step-content {
+        h3 {
+          color: #1e3c72;
+          margin-bottom: 0.5rem;
+        }
+
+        p {
+          color: #666;
+          line-height: 1.6;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .requirements-section {
+    margin-bottom: 4rem;
+    background: #f8f9fa;
+    padding: 3rem 0;
+    border-radius: 15px;
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+    }
+
+    .requirements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 0 2rem;
+    }
+
+    .requirement-category {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      border-top: 4px solid #4CAF50;
+
+      h3 {
+        color: #1e3c72;
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+
+        li {
+          padding: 0.5rem 0;
+          color: #666;
+          border-bottom: 1px solid #f0f0f0;
+
+          &:last-child {
+            border-bottom: none;
+          }
+
+          &::before {
+            content: '✓';
+            color: #4CAF50;
+            margin-right: 0.5rem;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+
+  .dates-section {
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+    }
+
+    .dates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .date-item {
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 10px;
+
+      .date {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+      }
+
+      .event {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  .tuition-section {
+    margin-bottom: 4rem;
+
+    h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: #1e3c72;
+      margin-bottom: 3rem;
+    }
+
+    .tuition-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 3rem;
+    }
+
+    .tuition-card,
+    .financial-aid-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 15px;
+      border: 1px solid #e0e0e0;
+
+      h3 {
+        color: #1e3c72;
+        margin-bottom: 2rem;
+        text-align: center;
+        font-size: 1.5rem;
+      }
+    }
+
+    .tuition-list {
+      .tuition-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 0;
+        border-bottom: 1px solid #f0f0f0;
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        span:first-child {
+          color: #333;
+        }
+
+        span:last-child {
+          color: #4CAF50;
+          font-weight: bold;
+        }
+      }
+    }
+
+    .financial-aid-card {
+      p {
+        color: #666;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+
+        li {
+          padding: 0.5rem 0;
+          color: #666;
+
+          &::before {
+            content: '✓';
+            color: #4CAF50;
+            margin-right: 0.5rem;
+            font-weight: bold;
+          }
+        }
+      }
+    }
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 4rem 0;
+    border-radius: 15px;
+    text-align: center;
+
+    .cta-content {
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+
+        .btn {
+          padding: 1rem 2rem;
+          text-decoration: none;
+          border-radius: 50px;
+          font-weight: 600;
+          transition: all 0.3s ease;
+
+          &.btn-primary {
+            background: #4CAF50;
+            color: white;
+
+            &:hover {
+              background: #45a049;
+              transform: translateY(-2px);
+            }
+          }
+
+          &.btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+
+            &:hover {
+              background: white;
+              color: #1e3c72;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .process-steps .step {
+      flex-direction: column;
+      text-align: center;
+
+      .step-number {
+        margin-bottom: 1rem;
+      }
+    }
+
+    .tuition-info {
+      grid-template-columns: 1fr;
+    }
+
+    .cta-section .cta-content .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}

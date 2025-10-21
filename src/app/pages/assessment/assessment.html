@@ -1,0 +1,253 @@
+<div class="assessment-container">
+  <div class="assessment-header">
+    <h1>Child Assessment Sheet</h1>
+    <p>Comprehensive developmental and academic progress evaluation</p>
+  </div>
+
+  <!-- Progress Indicator -->
+  <div class="progress-section">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+    <div class="step-indicators">
+      <div class="step" [class.active]="currentStep === 1" [class.completed]="currentStep > 1">
+        <div class="step-number">1</div>
+        <div class="step-label">Student Info</div>
+      </div>
+      <div class="step" [class.active]="currentStep === 2" [class.completed]="currentStep > 2">
+        <div class="step-number">2</div>
+        <div class="step-label">Skills Assessment</div>
+      </div>
+      <div class="step" [class.active]="currentStep === 3">
+        <div class="step-number">3</div>
+        <div class="step-label">Summary & Report</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Student Information -->
+  <div class="assessment-section" *ngIf="currentStep === 1">
+    <h2>Student Information</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" [(ngModel)]="student.id" placeholder="e.g., STU2025001">
+      </div>
+      
+      <div class="form-group">
+        <label for="studentName">Student Name <span class="required">*</span></label>
+        <input type="text" id="studentName" [(ngModel)]="student.name" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="grade">Grade/Class <span class="required">*</span></label>
+        <select id="grade" [(ngModel)]="student.grade" required>
+          <option value="">Select Grade</option>
+          <option *ngFor="let grade of grades" [value]="grade">{{ grade }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" [(ngModel)]="student.dateOfBirth">
+      </div>
+      
+      <div class="form-group">
+        <label for="assessor">Assessor Name <span class="required">*</span></label>
+        <input type="text" id="assessor" [(ngModel)]="assessor" required placeholder="Teacher/Staff Name">
+      </div>
+      
+      <div class="form-group">
+        <label for="assessmentDate">Assessment Date <span class="required">*</span></label>
+        <input type="date" id="assessmentDate" [(ngModel)]="assessmentDate" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="term">Term/Period <span class="required">*</span></label>
+        <select id="term" [(ngModel)]="term" required>
+          <option value="">Select Term</option>
+          <option *ngFor="let t of terms" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="academicYear">Academic Year</label>
+        <input type="text" id="academicYear" [(ngModel)]="academicYear" placeholder="e.g., 2024-2025">
+      </div>
+    </div>
+
+    <div class="rating-legend">
+      <h3>Rating Scale</h3>
+      <div class="legend-items">
+        <div class="legend-item" *ngFor="let label of ratingLabels; let i = index">
+          <span class="rating-badge" [style.background-color]="getRatingColor(i)">{{ i }}</span>
+          <span>{{ label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Skills Assessment -->
+  <div class="assessment-section" *ngIf="currentStep === 2">
+    <h2>Developmental & Academic Assessment</h2>
+    
+    <div class="assessment-areas">
+      <div class="assessment-area" *ngFor="let area of assessmentAreas">
+        <div class="area-header">
+          <h3>{{ area.category }}</h3>
+          <div class="area-average" *ngIf="calculateCategoryAverage(area) > 0">
+            Average: <span [style.color]="getRatingColor(round(calculateCategoryAverage(area)))">
+              {{ calculateCategoryAverage(area).toFixed(1) }} / 4
+            </span>
+          </div>
+        </div>
+        
+        <div class="skills-grid">
+          <div class="skill-item" *ngFor="let skill of area.skills">
+            <div class="skill-header">
+              <label>{{ skill.name }}</label>
+              <span class="rating-display" [style.background-color]="getRatingColor(skill.rating)">
+                {{ getRatingLabel(skill.rating) }}
+              </span>
+            </div>
+            
+            <div class="rating-selector">
+              <button type="button" 
+                      *ngFor="let label of ratingLabels; let i = index"
+                      class="rating-btn"
+                      [class.selected]="skill.rating === i"
+                      [style.background-color]="skill.rating === i ? getRatingColor(i) : '#f0f0f0'"
+                      (click)="skill.rating = i">
+                {{ i }}
+              </button>
+            </div>
+            
+            <div class="skill-notes">
+              <textarea [(ngModel)]="skill.notes" 
+                        placeholder="Notes or observations (optional)"
+                        rows="2"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3: Summary & Report -->
+  <div class="assessment-section" *ngIf="currentStep === 3">
+    <h2>Assessment Summary & Report</h2>
+    
+    <div class="summary-overview">
+      <div class="overview-card">
+        <h3>Overall Performance</h3>
+        <div class="overall-rating">
+          <div class="rating-circle" [style.background]="'conic-gradient(#4CAF50 ' + (calculateOverallAverage() * 25) + '%, #e0e0e0 0)'">
+            <div class="rating-inner">
+              <span class="rating-number">{{ calculateOverallAverage().toFixed(1) }}</span>
+              <span class="rating-max">/ 4</span>
+            </div>
+          </div>
+          <p class="rating-label">{{ getRatingLabel(round(calculateOverallAverage())) }}</p>
+        </div>
+      </div>
+      
+      <div class="category-summary">
+        <h3>Category Breakdown</h3>
+        <div class="category-bars">
+          <div class="category-bar" *ngFor="let area of assessmentAreas">
+            <div class="category-name">{{ area.category }}</div>
+            <div class="bar-container">
+              <div class="bar-fill" 
+                   [style.width.%]="(calculateCategoryAverage(area) / 4) * 100"
+                   [style.background-color]="getRatingColor(round(calculateCategoryAverage(area)))">
+              </div>
+            </div>
+            <div class="category-score">{{ calculateCategoryAverage(area).toFixed(1) }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="detailed-comments">
+      <div class="comment-section">
+        <h3>Strengths & Achievements</h3>
+        <textarea [(ngModel)]="strengthsAreas" 
+                  placeholder="Describe the student's key strengths, achievements, and areas of excellence..."
+                  rows="4"></textarea>
+      </div>
+      
+      <div class="comment-section">
+        <h3>Areas for Improvement</h3>
+        <textarea [(ngModel)]="improvementAreas" 
+                  placeholder="Identify specific areas where the student can improve and develop further..."
+                  rows="4"></textarea>
+      </div>
+      
+      <div class="comment-section">
+        <h3>Recommendations & Action Plan</h3>
+        <textarea [(ngModel)]="recommendations" 
+                  placeholder="Provide specific recommendations, strategies, and next steps for supporting the student's development..."
+                  rows="4"></textarea>
+      </div>
+      
+      <div class="comment-section">
+        <h3>Overall Comments</h3>
+        <textarea [(ngModel)]="overallComments" 
+                  placeholder="Additional observations, concerns, or general comments about the student's progress..."
+                  rows="4"></textarea>
+      </div>
+    </div>
+
+    <!-- Detailed Skills Review -->
+    <div class="skills-review">
+      <h3>Detailed Skills Review</h3>
+      <div class="review-area" *ngFor="let area of assessmentAreas">
+        <h4>{{ area.category }}</h4>
+        <table class="skills-table">
+          <thead>
+            <tr>
+              <th>Skill</th>
+              <th>Rating</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let skill of area.skills">
+              <td>{{ skill.name }}</td>
+              <td>
+                <span class="table-rating" [style.background-color]="getRatingColor(skill.rating)">
+                  {{ getRatingLabel(skill.rating) }}
+                </span>
+              </td>
+              <td class="notes-cell">{{ skill.notes || '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation & Actions -->
+  <div class="action-buttons">
+    <div class="nav-buttons">
+      <button type="button" class="btn btn-secondary" *ngIf="currentStep > 1" (click)="previousStep()">
+        ← Previous
+      </button>
+      <button type="button" class="btn btn-primary" *ngIf="currentStep < totalSteps" (click)="nextStep()">
+        Next →
+      </button>
+    </div>
+    
+    <div class="action-buttons-right" *ngIf="currentStep === totalSteps">
+      <button type="button" class="btn btn-info" (click)="printAssessment()">
+        🖨️ Print
+      </button>
+      <button type="button" class="btn btn-success" (click)="saveAssessment()">
+        💾 Save Assessment
+      </button>
+      <button type="button" class="btn btn-warning" (click)="resetAssessment()">
+        🔄 Reset
+      </button>
+    </div>
+  </div>
+</div>

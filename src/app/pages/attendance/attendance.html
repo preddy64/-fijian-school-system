@@ -1,0 +1,172 @@
+<div class="attendance-page">
+  <div class="container">
+    <section class="page-header">
+      <h1>📋 Class Attendance Register</h1>
+      <p class="lead">Mark and track student attendance efficiently</p>
+    </section>
+
+    <section class="selection-section">
+      <div class="selection-card">
+        <h2>Select Class Details</h2>
+        <div class="selection-grid">
+          <div class="form-group">
+            <label for="date">📅 Date</label>
+            <input 
+              type="date" 
+              id="date" 
+              [(ngModel)]="selectedDate"
+              class="form-control">
+          </div>
+          
+          <div class="form-group">
+            <label for="grade">🎓 Grade</label>
+            <select 
+              id="grade" 
+              [(ngModel)]="selectedGrade"
+              (change)="loadStudents()"
+              class="form-control">
+              <option value="">Select Grade</option>
+              <option *ngFor="let grade of grades" [value]="grade">{{grade}}</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="class">📚 Section</label>
+            <select 
+              id="class" 
+              [(ngModel)]="selectedClass"
+              (change)="loadStudents()"
+              class="form-control">
+              <option value="">Select Section</option>
+              <option *ngFor="let cls of classes" [value]="cls">Section {{cls}}</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" *ngIf="students.length > 0">
+      <div class="stats-grid">
+        <div class="stat-card present">
+          <div class="stat-icon">✓</div>
+          <div class="stat-value">{{stats.present}}</div>
+          <div class="stat-label">Present</div>
+        </div>
+        <div class="stat-card absent">
+          <div class="stat-icon">✗</div>
+          <div class="stat-value">{{stats.absent}}</div>
+          <div class="stat-label">Absent</div>
+        </div>
+        <div class="stat-card late">
+          <div class="stat-icon">⏰</div>
+          <div class="stat-value">{{stats.late}}</div>
+          <div class="stat-label">Late</div>
+        </div>
+        <div class="stat-card excused">
+          <div class="stat-icon">📝</div>
+          <div class="stat-value">{{stats.excused}}</div>
+          <div class="stat-label">Excused</div>
+        </div>
+        <div class="stat-card total">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value">{{stats.total}}</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card percentage">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value">{{stats.percentage}}%</div>
+          <div class="stat-label">Attendance Rate</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="attendance-section" *ngIf="students.length > 0">
+      <div class="actions-bar">
+        <h2>Mark Attendance</h2>
+        <div class="bulk-actions">
+          <button (click)="markAll('present')" class="btn btn-success">✓ Mark All Present</button>
+          <button (click)="markAll('absent')" class="btn btn-danger">✗ Mark All Absent</button>
+        </div>
+      </div>
+
+      <div class="attendance-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll #</th>
+              <th>Student Name</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students" [class.marked]="student.status">
+              <td class="roll-number">{{student.rollNumber}}</td>
+              <td class="student-name">
+                <div class="name-badge">{{student.name}}</div>
+              </td>
+              <td class="status-cell">
+                <span 
+                  class="status-badge" 
+                  [class.present]="student.status === 'present'"
+                  [class.absent]="student.status === 'absent'"
+                  [class.late]="student.status === 'late'"
+                  [class.excused]="student.status === 'excused'"
+                  [class.not-marked]="!student.status">
+                  {{student.status || 'Not Marked'}}
+                </span>
+              </td>
+              <td class="action-buttons">
+                <button 
+                  (click)="markAttendance(student, 'present')" 
+                  class="btn-mini btn-present"
+                  [class.active]="student.status === 'present'"
+                  title="Present">
+                  ✓
+                </button>
+                <button 
+                  (click)="markAttendance(student, 'absent')" 
+                  class="btn-mini btn-absent"
+                  [class.active]="student.status === 'absent'"
+                  title="Absent">
+                  ✗
+                </button>
+                <button 
+                  (click)="markAttendance(student, 'late')" 
+                  class="btn-mini btn-late"
+                  [class.active]="student.status === 'late'"
+                  title="Late">
+                  ⏰
+                </button>
+                <button 
+                  (click)="markAttendance(student, 'excused')" 
+                  class="btn-mini btn-excused"
+                  [class.active]="student.status === 'excused'"
+                  title="Excused">
+                  📝
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="save-section">
+        <button (click)="saveAttendance()" class="btn btn-primary btn-large">
+          💾 Save Attendance
+        </button>
+        <button (click)="exportAttendance()" class="btn btn-secondary btn-large">
+          📥 Export to CSV
+        </button>
+      </div>
+    </section>
+
+    <section class="info-section" *ngIf="students.length === 0">
+      <div class="empty-state">
+        <div class="empty-icon">📚</div>
+        <h3>Select a Class to Begin</h3>
+        <p>Choose a date, grade, and section from the options above to load the student list and mark attendance.</p>
+      </div>
+    </section>
+  </div>
+</div>

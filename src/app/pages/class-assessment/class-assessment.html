@@ -1,0 +1,133 @@
+<div class="class-assessment-container">
+	<div class="header-bar">
+		<div>
+			<h1>Class Assessment Sheet</h1>
+			<p>Evaluate student performance across academic and behavioral categories.</p>
+		</div>
+		<div class="meta-grid">
+			<div class="field">
+				<label>Term</label>
+				<select [(ngModel)]="term">
+					<option>First Term</option>
+					<option>Second Term</option>
+					<option>Third Term</option>
+					<option>Fourth Term</option>
+				</select>
+			</div>
+			<div class="field">
+				<label>Academic Year</label>
+				<input type="text" [(ngModel)]="academicYear" />
+			</div>
+			<div class="field">
+				<label>Assessor</label>
+				<input type="text" [(ngModel)]="assessor" placeholder="Teacher name" />
+			</div>
+			<div class="field">
+				<label>Filter Students</label>
+				<input type="text" [(ngModel)]="filterText" placeholder="Search by name or ID" />
+			</div>
+		</div>
+	</div>
+
+	<div class="toolbar">
+		<button (click)="addStudent()" class="btn btn-primary">➕ Add Student</button>
+		<button (click)="exportCSV()" class="btn btn-info">📄 Export CSV</button>
+		<button (click)="exportJSON()" class="btn btn-info">🗂️ Export JSON</button>
+		<button (click)="saveDraft()" class="btn btn-success">💾 Save Draft</button>
+		<button (click)="loadDraft()" class="btn btn-secondary">📥 Load Draft</button>
+		<button (click)="printPage()" class="btn btn-secondary">🖨️ Print</button>
+		<button (click)="reset()" class="btn btn-warning">♻️ Reset</button>
+		<button (click)="showDescriptions = !showDescriptions" class="btn btn-toggle" [class.active]="showDescriptions">ℹ️ Descriptions</button>
+	</div>
+
+	<div class="status-bar">
+		<div class="stat-block">
+			<span class="label">Class Average</span>
+			<span class="value">{{ overallClassAverage().toFixed(2) }}/4</span>
+		</div>
+		<div class="stat-block">
+			<span class="label">Completion</span>
+			<span class="value">{{ classCompletionPercent() }}%</span>
+			<div class="progress"><div class="fill" [style.width.%]="classCompletionPercent()"></div></div>
+		</div>
+		<div class="stat-block" *ngIf="lastSavedAt">
+			<span class="label">Last Saved</span>
+			<span class="value">{{ lastSavedAt | date:'short' }}</span>
+		</div>
+	</div>
+
+	<div class="rating-legend">
+		<div class="legend-item" *ngFor="let label of ratingLabels; let i = index">
+			<span class="badge" [style.background]="ratingColor(i)">{{ i }}</span>
+			<span class="legend-text">{{ label }}</span>
+		</div>
+	</div>
+
+	<div class="table-wrapper">
+		<table class="assessment-table">
+			<thead>
+				<tr>
+					<th class="sticky-col">ID</th>
+					<th class="sticky-col second">Student</th>
+					<th *ngFor="let c of categories" [title]="c.description">
+						<div class="cat-header">
+							<span>{{ c.label }}</span>
+							<small *ngIf="showDescriptions">{{ c.description }}</small>
+							<div class="cat-average" *ngIf="categoryAverage(c.key) > 0">Avg: {{ categoryAverage(c.key) }}</div>
+						</div>
+					</th>
+					<th>Overall</th>
+					<th>Complete</th>
+					<th>Notes</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr *ngFor="let s of filteredStudents(); let ri = index" [class.alt]="ri % 2 === 1">
+					<td class="sticky-col">{{ s.id }}</td>
+						<td class="sticky-col second">
+							<div class="student-name">{{ s.name }}<span class="grade">{{ s.grade }}</span></div>
+						</td>
+						<td *ngFor="let c of categories" class="rating-cell">
+							<div class="rating-select">
+								<button type="button"
+												*ngFor="let label of ratingLabels; let i = index"
+												class="rate-btn"
+												[class.selected]="s.ratings[c.key] === i"
+												[style.background]="s.ratings[c.key] === i ? ratingColor(i) : ''"
+												(click)="setRating(s, c.key, i)"
+												[attr.aria-label]="c.label + ' ' + ratingLabel(i)">
+									{{ i }}
+								</button>
+							</div>
+						</td>
+						<td class="overall">
+							<div class="overall-badge" [style.background]="ratingColor(computeStudentAverage(s))" *ngIf="computeStudentAverage(s) > 0">
+								{{ computeStudentAverage(s) }}
+							</div>
+							<span *ngIf="computeStudentAverage(s) === 0">—</span>
+						</td>
+						<td>
+							<div class="mini-progress">
+								<div class="mini-fill" [style.width.%]="completionPercent(s)"></div>
+							</div>
+							<small>{{ completionPercent(s) }}%</small>
+						</td>
+						<td class="notes-cell">
+							<div class="notes-group" *ngFor="let c of categories">
+								<details>
+									<summary>{{ c.label }}</summary>
+									<textarea [(ngModel)]="s.notes[c.key]" placeholder="Notes for {{ c.label }}"></textarea>
+								</details>
+							</div>
+						</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="footer-actions">
+		<button (click)="exportCSV()" class="btn btn-info">📄 Export CSV</button>
+		<button (click)="exportJSON()" class="btn btn-info">🗂️ Export JSON</button>
+		<button (click)="printPage()" class="btn btn-secondary">🖨️ Print</button>
+	</div>
+</div>

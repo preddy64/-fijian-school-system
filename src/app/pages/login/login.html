@@ -1,0 +1,15 @@
+<section class="login">
+  <h1>Login</h1>
+  <form (ngSubmit)="submit()" #f="ngForm">
+    <div>
+      <label for="username">Username</label>
+      <input id="username" name="username" [(ngModel)]="username" required />
+    </div>
+    <div>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" [(ngModel)]="password" required />
+    </div>
+    <button type="submit" [disabled]="busy() || !f.form.valid">{{ busy() ? 'Logging in...' : 'Login' }}</button>
+    <p class="error" *ngIf="error()">{{ error() }}</p>
+  </form>
+</section>

@@ -1,0 +1,52 @@
+<section class="assessment-outcomes">
+  <h1>Assessment Outcomes</h1>
+  <div class="selectors">
+  <label>School<select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+      <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+    </select></label>
+  <label>Template<select [ngModel]="selectedTemplateId()" (ngModelChange)="selectedTemplateId.set($event)">
+      <option *ngFor="let t of templatesForSchool()" [value]="t.id">{{ t.name }} ({{ t.grade }})</option>
+    </select></label>
+  <button (click)="startAdd()" [disabled]="editing() || !selectedTemplateId()">Add Result</button>
+  <button type="button" (click)="exportCsv()" [disabled]="editing() || !resultsForTemplate().length">Export CSV</button>
+  <button type="button" (click)="printView()" [disabled]="editing() || !resultsForTemplate().length">Print</button>
+  </div>
+
+  <div *ngIf="resultsForTemplate().length; else empty" class="print-section">
+    <table class="print-table">
+      <thead><tr><th>Student</th><th>Date</th><th>Domains</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let r of resultsForTemplate()">
+          <td>{{ r.studentName }}</td>
+          <td>{{ r.date }}</td>
+          <td>{{ r.domainResults.length }}</td>
+          <td>
+            <button (click)="edit(r)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(r)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No outcomes recorded.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Result' : 'New Result' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Student Name<input [(ngModel)]="e.studentName" name="studentName" required /></label>
+      <label>Date<input type="date" [(ngModel)]="e.date" name="date" required /></label>
+      <div class="domains" *ngFor="let d of e.domainResults">
+  <h3>{{ domainName(d.domainId, e.templateId) }}</h3>
+        <div class="criterion" *ngFor="let c of d.criterionScores">
+          <div class="label">{{ criterionLabel(d.domainId, c.criterionId, e.templateId) }}</div>
+          <label>Score<input type="number" min="0" max="5" [(ngModel)]="c.score" name="score_{{c.criterionId}}" /></label>
+          <label>Comment<input [(ngModel)]="c.comment" name="comment_{{c.criterionId}}" /></label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.studentName.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

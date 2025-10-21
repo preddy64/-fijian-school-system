@@ -1,0 +1,54 @@
+<section class="teaching-schedule">
+  <h1>Teaching Schedule</h1>
+  <div class="selectors">
+  <label>School<select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+      <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+    </select></label>
+  <label>Grade<select [ngModel]="filterGrade()" (ngModelChange)="filterGrade.set($event)">
+      <option value="">All</option>
+      <option *ngFor="let g of grades()" [value]="g">{{ g }}</option>
+    </select></label>
+  <button (click)="startAdd()" [disabled]="editing() || !selectedSchoolId()">Add Entry</button>
+  <button type="button" (click)="exportCsv()" [disabled]="editing() || !filteredEntries().length">Export CSV</button>
+  <button type="button" (click)="printView()" [disabled]="editing() || !filteredEntries().length">Print</button>
+  </div>
+  <div *ngIf="filteredEntries().length; else empty" class="print-section">
+    <table class="print-table">
+      <thead><tr><th>Week</th><th>Day</th><th>Grade</th><th>Curriculum</th><th>Focus</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let e of filteredEntries()">
+          <td>{{ e.week }}</td>
+          <td>{{ e.day }}</td>
+          <td>{{ e.grade }}</td>
+          <td>{{ curriculumTopic(e.curriculumItemId) }}</td>
+          <td>{{ e.focus }}</td>
+          <td>
+            <button (click)="edit(e)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(e)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty><p class="empty">No schedule entries.</p></ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Entry' : 'Add Entry' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Grade<input [(ngModel)]="e.grade" name="grade" required /></label>
+      <label>Week<input type="number" min="1" [(ngModel)]="e.week" name="week" required /></label>
+      <label>Day<select [(ngModel)]="e.day" name="day">
+        <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option>
+      </select></label>
+      <label>Curriculum<select [(ngModel)]="e.curriculumItemId" name="curriculumItemId">
+        <option value="">None</option>
+        <option *ngFor="let c of curriculumForGrade()" [value]="c.id">{{ c.topic }} ({{ c.subject }})</option>
+      </select></label>
+      <label class="wide">Focus<textarea [(ngModel)]="e.focus" name="focus" rows="3" required></textarea></label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.grade.trim() || !e.focus.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<section class="school-management">
+  <h1>Schools</h1>
+  <div class="toolbar">
+    <label>
+      Filter by Region:
+      <select [ngModel]="filterRegion()" (ngModelChange)="filterRegion.set($event)">
+        <option value="">All</option>
+        <option *ngFor="let r of regions()" [value]="r.id">{{ r.name }}</option>
+      </select>
+    </label>
+  <button (click)="startAdd()" [disabled]="editing() || !regions().length">Add School</button>
+  <button (click)="exportCsv()" [disabled]="editing() || !filteredSchools().length">Export CSV</button>
+  </div>
+  <div *ngIf="filteredSchools().length; else empty">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Region</th><th>Type</th><th>Students</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of filteredSchools()">
+          <td>{{ s.name }}</td>
+          <td>{{ regionName(s.regionId) }}</td>
+          <td>{{ s.type }}</td>
+          <td>{{ s.studentCount }}</td>
+          <td>
+            <button (click)="edit(s)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(s)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty>
+    <p class="empty">No schools found.</p>
+  </ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit School' : 'Add School' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>
+        Name
+        <input [(ngModel)]="e.name" name="name" required />
+      </label>
+      <label>
+        Region
+        <select [(ngModel)]="e.regionId" name="region" required>
+          <option value="" disabled>Select region</option>
+          <option *ngFor="let r of regions()" [value]="r.id">{{ r.name }}</option>
+        </select>
+      </label>
+      <label>
+        Type
+        <select [(ngModel)]="e.type" name="type">
+          <option value="govt">Govt</option>
+          <option value="private">Private</option>
+        </select>
+      </label>
+      <label>
+        Students
+        <input type="number" min="0" [(ngModel)]="e.studentCount" name="studentCount" />
+      </label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.name.trim() || !e.regionId">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

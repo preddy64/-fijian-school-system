@@ -1,0 +1,39 @@
+<section class="grant-calculator">
+  <h1>Grant Calculator</h1>
+  <div class="selectors">
+    <label>
+      Select School:
+      <select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+        <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }} ({{ s.type }})</option>
+      </select>
+    </label>
+  </div>
+  <div *ngIf="selectedSchool() as school; else noSchool">
+    <h2>{{ school.name }} - {{ school.type === 'govt' ? 'Government' : 'Private' }} School</h2>
+    <p>Students: {{ school.studentCount }}</p>
+    <div *ngIf="school.type === 'govt'; else privateBlock">
+      <h3>Government School Grant</h3>
+      <label>
+        Per Student Amount
+        <input type="number" [ngModel]="govtPerStudentAmount()" (ngModelChange)="govtPerStudentAmount.set($event)" />
+      </label>
+      <p class="result">Total Grant: {{ govtSchoolGrant() | currency:'FJD':'symbol-narrow' }}</p>
+    </div>
+    <ng-template #privateBlock>
+      <h3>Private School Teacher Grants</h3>
+      <p>Teachers: {{ schoolTeachers().length }}</p>
+      <label>
+        Teacher Annual Grant
+        <input type="number" [ngModel]="privateTeacherGrantAmount()" (ngModelChange)="privateTeacherGrantAmount.set($event)" />
+      </label>
+      <p class="result">Total Teacher Grants: {{ privateTeacherGrantTotal() | currency:'FJD':'symbol-narrow' }}</p>
+    </ng-template>
+    <div class="teachers" *ngIf="schoolTeachers().length">
+      <h4>Teachers</h4>
+      <ul>
+        <li *ngFor="let t of schoolTeachers()">{{ t.name }} - {{ t.subjectSpecialty || 'General' }}</li>
+      </ul>
+    </div>
+  </div>
+  <ng-template #noSchool><p class="empty">No schools available.</p></ng-template>
+</section>

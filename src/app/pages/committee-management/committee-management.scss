@@ -1,0 +1,13 @@
+.committee-management {
+  padding: 1rem 1.25rem;
+  h1 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+  th, td { padding: 0.5rem; border: 1px solid #ddd; }
+  th { background: #f5f5f5; }
+  select, input { padding: 0.4rem 0.55rem; }
+  .selector { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .editor { margin-top: 1.25rem; border: 1px solid #ccc; padding: 1rem; background: #fafafa; }
+  form { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .form-actions { grid-column: 1 / -1; display: flex; gap: 0.5rem; }
+  .empty { font-style: italic; color: #666; }
+}

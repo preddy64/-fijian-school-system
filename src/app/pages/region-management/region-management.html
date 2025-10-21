@@ -1,0 +1,41 @@
+<section class="region-management">
+  <h1>Regions</h1>
+  <div class="actions">
+    <button type="button" (click)="startAdd()" [disabled]="editing()">Add Region</button>
+    <button type="button" (click)="exportCsv()" [disabled]="editing() || !regions().length">Export CSV</button>
+  </div>
+  <div class="list" *ngIf="regions().length; else empty">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Schools</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of regions()">
+          <td>{{ r.name }}</td>
+          <td>{{ r.schoolIds.length }}</td>
+          <td>
+            <button (click)="edit(r)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(r)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <ng-template #empty>
+    <p class="empty">No regions added yet.</p>
+  </ng-template>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Region' : 'Add Region' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>
+        Name
+        <input [(ngModel)]="e.name" name="name" required />
+      </label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.name.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>

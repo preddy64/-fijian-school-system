@@ -1,0 +1,46 @@
+<header class="school-header">
+  <div class="container">
+    <div class="logo-section">
+      <h1>Excellence Academy</h1>
+      <p class="tagline">Nurturing Tomorrow's Leaders</p>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+        <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+        <li><a routerLink="/academics" routerLinkActive="active">Academics</a></li>
+        <li><a routerLink="/admissions" routerLinkActive="active">Admissions</a></li>
+        <li class="has-dropdown tools" [class.open]="dropdownOpen" (click)="toggleMenu($event)" (keydown)="onMenuKeydown($event)" tabindex="0" aria-haspopup="true" aria-expanded="false">
+          <span class="menu-label">Tools ▾</span>
+          <ul class="dropdown" role="menu">
+            <li class="section-label" aria-hidden="true">Core</li>
+            <li role="none"><a role="menuitem" routerLink="/attendance" routerLinkActive="active">Attendance</a></li>
+            <li role="none"><a role="menuitem" routerLink="/enrollment" routerLinkActive="active">Enrollment</a></li>
+            <li role="none"><a role="menuitem" routerLink="/assessment" routerLinkActive="active">Child Assessment</a></li>
+            <li role="none"><a role="menuitem" routerLink="/class-assessment" routerLinkActive="active">Class Assessment</a></li>
+            <li class="section-label" aria-hidden="true">Management</li>
+            <li role="none"><a role="menuitem" routerLink="/regions" routerLinkActive="active">Regions</a></li>
+            <li role="none"><a role="menuitem" routerLink="/schools" routerLinkActive="active">Schools</a></li>
+            <li role="none"><a role="menuitem" routerLink="/committees" routerLinkActive="active">Committees</a></li>
+            <li role="none"><a role="menuitem" routerLink="/teachers" routerLinkActive="active">Teachers</a></li>
+            <li role="none"><a role="menuitem" routerLink="/grants" routerLinkActive="active">Grants</a></li>
+            <li class="section-label" aria-hidden="true">Curriculum & Planning</li>
+            <li role="none"><a role="menuitem" routerLink="/curriculum" routerLinkActive="active">Curriculum</a></li>
+            <li role="none"><a role="menuitem" routerLink="/schedule" routerLinkActive="active">Schedule</a></li>
+            <li role="none"><a role="menuitem" routerLink="/lessons" routerLinkActive="active">Lesson Plans</a></li>
+            <li class="section-label" aria-hidden="true">Assessments</li>
+            <li role="none"><a role="menuitem" routerLink="/assessment-designer" routerLinkActive="active">Designer</a></li>
+            <li role="none"><a role="menuitem" routerLink="/assessment-outcomes" routerLinkActive="active">Outcomes</a></li>
+            <li class="section-label" aria-hidden="true">Analytics & Data</li>
+            <li role="none"><a role="menuitem" routerLink="/dashboard" routerLinkActive="active">Dashboard</a></li>
+            <li role="none"><a role="menuitem" routerLink="/data-admin" routerLinkActive="active">Data Admin</a></li>
+          </ul>
+        </li>
+        <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+  <li *ngIf="!auth.isAuthenticated() && !oauthEnabled"><a routerLink="/login" routerLinkActive="active">Login</a></li>
+  <li *ngIf="!auth.isAuthenticated() && oauthEnabled"><button type="button" (click)="auth.beginOAuthLogin()">Secure Login</button></li>
+        <li *ngIf="auth.isAuthenticated()" class="auth-user">Welcome {{ auth.user() }} <button type="button" (click)="logout()">Logout</button></li>
+      </ul>
+    </nav>
+  </div>
+</header>

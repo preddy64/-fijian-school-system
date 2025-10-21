@@ -1,0 +1,54 @@
+<section class="committee-management">
+  <h1>Private School Committees</h1>
+  <div class="selector" *ngIf="schools().length; else noPrivate">
+    <label>
+      Select School:
+      <select [ngModel]="selectedSchoolId()" (ngModelChange)="selectedSchoolId.set($event)">
+        <option *ngFor="let s of schools()" [value]="s.id">{{ s.name }}</option>
+      </select>
+    </label>
+    <button (click)="startAdd()" [disabled]="editing() || !selectedSchoolId()">Add Member</button>
+    <button type="button" (click)="exportCsv()" [disabled]="editing() || !committeeForSelected().length">Export CSV</button>
+  </div>
+  <ng-template #noPrivate>
+    <p class="empty">No private schools available. Create a private school first.</p>
+  </ng-template>
+
+  <div *ngIf="selectedSchoolId() as sid">
+    <h2>Members ({{ committeeForSelected().length }})</h2>
+    <table *ngIf="committeeForSelected().length; else emptyMembers">
+      <thead>
+        <tr><th>Name</th><th>Role</th><th>Contact</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let m of committeeForSelected()">
+          <td>{{ m.name }}</td>
+          <td>{{ m.role }}</td>
+          <td>
+            <div *ngIf="m.email">{{ m.email }}</div>
+            <div *ngIf="m.phone">{{ m.phone }}</div>
+          </td>
+          <td>
+            <button (click)="edit(m)" [disabled]="editing()">Edit</button>
+            <button (click)="delete(m)" [disabled]="editing()">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #emptyMembers><p class="empty">No members yet.</p></ng-template>
+  </div>
+
+  <div class="editor" *ngIf="editing() as e">
+    <h2>{{ e.id ? 'Edit Member' : 'Add Member' }}</h2>
+    <form (ngSubmit)="save()">
+      <label>Name<input [(ngModel)]="e.name" name="name" required /></label>
+      <label>Role<input [(ngModel)]="e.role" name="role" required /></label>
+      <label>Email<input [(ngModel)]="e.email" name="email" type="email" /></label>
+      <label>Phone<input [(ngModel)]="e.phone" name="phone" /></label>
+      <div class="form-actions">
+        <button type="submit" [disabled]="!e.name.trim() || !e.role.trim()">Save</button>
+        <button type="button" (click)="cancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</section>
